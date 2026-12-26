@@ -1,0 +1,1386 @@
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* MAIN CONTAINER */
+
+.vybe-login {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: #090b22;
+}
+
+/* LEFT HERO SECTION */
+
+.vybe-login__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(25px, 5vw, 65px);
+  overflow: hidden;
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(104, 69, 245, 0.5),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(76, 40, 160, 0.5),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #090b22, #171044);
+}
+
+.vybe-login__hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(104, 69, 245, 0.13);
+  filter: blur(50px);
+  right: -100px;
+  bottom: -100px;
+}
+
+.vybe-login__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+.vybe-login__logo-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #8057ff, #5428e8);
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 5px 20px rgba(104, 69, 245, 0.4);
+}
+
+.vybe-login__hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+}
+
+.vybe-login__tagline {
+  color: #a78bfa;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.vybe-login__hero-content h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.08;
+  margin: 20px 0;
+  font-weight: 800;
+}
+
+.vybe-login__hero-content p {
+  color: #c7c3df;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 350px;
+}
+
+.vybe-login__community {
+  margin-top: 30px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #6845f5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.vybe-login__community:hover {
+  background: #805fff;
+  transform: translateY(-3px);
+}
+
+.vybe-login__users {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c7c3df;
+  font-size: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.vybe-login__avatars {
+  display: flex;
+}
+
+.vybe-login__avatars span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #29204e;
+  border: 2px solid #a78bfa;
+  border-radius: 50%;
+  margin-left: -7px;
+  font-size: 17px;
+}
+
+.vybe-login__avatars span:first-child {
+  margin-left: 0;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.vybe-login__form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.vybe-login__form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.vybe-login__mobile-logo {
+  display: none;
+}
+
+.vybe-login__heading {
+  margin-bottom: 32px;
+}
+
+.vybe-login__heading h2 {
+  font-size: 32px;
+  color: #11112e;
+  font-weight: 800;
+}
+
+.vybe-login__heading p {
+  color: #77778e;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* INPUT FIELDS */
+
+.vybe-login__field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  border: 1px solid #dedcf0;
+  border-radius: 12px;
+  padding: 0 15px;
+  margin-bottom: 17px;
+  color: #6845f5;
+  transition: 0.3s;
+}
+
+.vybe-login__field:focus-within {
+  border-color: #6845f5;
+  box-shadow: 0 0 0 3px rgba(104, 69, 245, 0.1);
+}
+
+.vybe-login__field input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #17172f;
+}
+
+.vybe-login__field input::placeholder {
+  color: #9998aa;
+}
+
+.vybe-login__toggle {
+  border: none;
+  background: transparent;
+  color: #6845f5;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* OPTIONS */
+
+.vybe-login__options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 5px 0 25px;
+}
+
+.vybe-login__options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #55556b;
+}
+
+.vybe-login__options input {
+  accent-color: #6845f5;
+}
+
+.vybe-login__options a,
+.vybe-login__signup a {
+  color: #6845f5;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* SIGN IN BUTTON */
+
+.vybe-login__submit {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7954ff, #542de8);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(104, 69, 245, 0.22);
+  transition: 0.3s;
+}
+
+.vybe-login__submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(104, 69, 245, 0.35);
+}
+
+/* DIVIDER */
+
+.vybe-login__divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 28px 0 20px;
+  color: #85849a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.vybe-login__divider::before,
+.vybe-login__divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e5e3ef;
+}
+
+/* SOCIAL BUTTONS */
+
+.vybe-login__socials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.vybe-login__socials button {
+  min-width: 0;
+  height: 45px;
+  background: white;
+  border: 1px solid #dedcf0;
+  border-radius: 10px;
+  color: #252540;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.vybe-login__socials button:hover {
+  border-color: #6845f5;
+  background: #f8f6ff;
+}
+
+/* SIGNUP */
+
+.vybe-login__signup {
+  margin-top: 30px;
+  text-align: center;
+  color: #77778e;
+  font-size: 13px;
+}
+
+.vybe-login__signup a:hover,
+.vybe-login__options a:hover {
+  text-decoration: underline;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+  .vybe-login {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .vybe-login__hero {
+    padding: 30px;
+  }
+
+  .vybe-login__form-section {
+    padding: 25px;
+  }
+
+  .vybe-login__hero-content h1 {
+    font-size: 42px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 28px;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .vybe-login {
+    grid-template-columns: 1fr;
+    grid-template-rows: 35% 65%;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .vybe-login__hero {
+    padding: 18px 22px;
+    justify-content: space-between;
+  }
+
+  .vybe-login__logo {
+    font-size: 19px;
+  }
+
+  .vybe-login__logo-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+    border-radius: 9px;
+  }
+
+  .vybe-login__hero-content {
+    margin: auto 0;
+  }
+
+  .vybe-login__tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .vybe-login__hero-content h1 {
+    font-size: clamp(27px, 7vw, 38px);
+    margin: 8px 0;
+  }
+
+  .vybe-login__hero-content p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .vybe-login__community {
+    display: none;
+  }
+
+  .vybe-login__users {
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .vybe-login__avatars span {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .vybe-login__form-section {
+    padding: 12px 22px;
+    align-items: center;
+  }
+
+  .vybe-login__form-container {
+    max-width: 420px;
+  }
+
+  .vybe-login__heading {
+    margin-bottom: 18px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 24px;
+  }
+
+  .vybe-login__heading p {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .vybe-login__field {
+    height: 43px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+  }
+
+  .vybe-login__field input {
+    font-size: 12px;
+  }
+
+  .vybe-login__options {
+    font-size: 10px;
+    margin: 4px 0 16px;
+  }
+
+  .vybe-login__submit {
+    height: 44px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .vybe-login__divider {
+    margin: 18px 0 13px;
+    font-size: 9px;
+  }
+
+  .vybe-login__socials {
+    gap: 7px;
+  }
+
+  .vybe-login__socials button {
+    height: 38px;
+    font-size: 10px;
+  }
+
+  .vybe-login__signup {
+    margin-top: 17px;
+    font-size: 11px;
+  }
+}
+
+/* SHORT SCREEN SUPPORT */
+
+@media (max-height: 650px) {
+  .vybe-login__heading {
+    margin-bottom: 12px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 24px;
+  }
+
+  .vybe-login__field {
+    height: 40px;
+    margin-bottom: 9px;
+  }
+
+  .vybe-login__options {
+    margin-bottom: 12px;
+  }
+
+  .vybe-login__submit {
+    height: 42px;
+  }
+
+  .vybe-login__divider {
+    margin: 13px 0 10px;
+  }
+
+  .vybe-login__socials button {
+    height: 36px;
+  }
+
+  .vybe-login__signup {
+    margin-top: 12px;
+  }
+}
+
+
+/* =========================================
+   VYBE LOGIN - MIDNIGHT PURPLE THEME
+   Complete Responsive Auth.css
+========================================= */
+
+/* 1. GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+/* 2. MAIN CONTAINER */
+
+.vybe-login {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  overflow: hidden;
+
+  background: #090b22;
+}
+
+
+/* 3. LEFT HERO SECTION */
+
+.vybe-login__hero {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: clamp(25px, 5vw, 65px);
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(104, 69, 245, 0.45),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(76, 40, 160, 0.4),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #090b22,
+      #171044
+    );
+}
+
+.vybe-login__hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  border-radius: 50%;
+
+  background: rgba(104, 69, 245, 0.15);
+
+  filter: blur(70px);
+
+  right: -100px;
+  bottom: -100px;
+
+  pointer-events: none;
+}
+
+
+/* 4. LOGO */
+
+.vybe-login__logo {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  position: relative;
+  z-index: 1;
+}
+
+.vybe-login__logo-icon {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  background: linear-gradient(
+    135deg,
+    #8057ff,
+    #5428e8
+  );
+
+  color: #ffffff;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 20px rgba(104, 69, 245, 0.4);
+}
+
+
+/* 5. HERO CONTENT */
+
+.vybe-login__hero-content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 520px;
+}
+
+.vybe-login__tagline {
+  color: #a78bfa;
+
+  font-size: 12px;
+  letter-spacing: 3px;
+
+  font-weight: 700;
+}
+
+.vybe-login__hero-content h1 {
+  font-size: clamp(38px, 5vw, 65px);
+
+  line-height: 1.08;
+
+  margin: 20px 0;
+
+  font-weight: 800;
+
+  letter-spacing: -1.5px;
+}
+
+.vybe-login__hero-content p {
+  color: #c7c3df;
+
+  font-size: 16px;
+
+  line-height: 1.7;
+
+  max-width: 350px;
+}
+
+
+/* 6. COMMUNITY BUTTON */
+
+.vybe-login__community {
+  margin-top: 30px;
+
+  padding: 13px 22px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: #6845f5;
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.vybe-login__community:hover {
+  background: #805fff;
+
+  transform: translateY(-3px);
+}
+
+
+/* 7. USERS AND AVATARS */
+
+.vybe-login__users {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #c7c3df;
+
+  font-size: 13px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.vybe-login__avatars {
+  display: flex;
+}
+
+.vybe-login__avatars span {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  background: #29204e;
+
+  border: 2px solid #a78bfa;
+
+  border-radius: 50%;
+
+  margin-left: -7px;
+
+  font-size: 17px;
+}
+
+.vybe-login__avatars span:first-child {
+  margin-left: 0;
+}
+
+
+/* 8. RIGHT FORM SECTION */
+
+.vybe-login__form-section {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  padding: 30px;
+
+  overflow: hidden;
+}
+
+.vybe-login__form-container {
+  width: 100%;
+
+  max-width: 420px;
+}
+
+.vybe-login__mobile-logo {
+  display: none;
+}
+
+
+/* 9. LOGIN HEADING */
+
+.vybe-login__heading {
+  margin-bottom: 32px;
+}
+
+.vybe-login__heading h2 {
+  font-size: 32px;
+
+  color: #11112e;
+
+  font-weight: 800;
+}
+
+.vybe-login__heading p {
+  color: #77778e;
+
+  font-size: 14px;
+
+  margin-top: 8px;
+}
+
+
+/* 10. INPUT FIELDS */
+
+.vybe-login__field {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  height: 52px;
+
+  border: 1px solid #dedcf0;
+
+  border-radius: 12px;
+
+  padding: 0 15px;
+
+  margin-bottom: 17px;
+
+  color: #6845f5;
+
+  transition: all 0.3s ease;
+}
+
+.vybe-login__field:focus-within {
+  border-color: #6845f5;
+
+  box-shadow:
+    0 0 0 3px rgba(104, 69, 245, 0.1);
+}
+
+.vybe-login__field input {
+  width: 100%;
+
+  min-width: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: 14px;
+
+  color: #17172f;
+}
+
+.vybe-login__field input::placeholder {
+  color: #9998aa;
+}
+
+
+/* 11. PASSWORD TOGGLE */
+
+.vybe-login__toggle {
+  border: none;
+
+  background: transparent;
+
+  color: #6845f5;
+
+  cursor: pointer;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+}
+
+
+/* 12. REMEMBER ME AND FORGOT PASSWORD */
+
+.vybe-login__options {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 12px;
+
+  margin: 5px 0 25px;
+}
+
+.vybe-login__options label {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #55556b;
+
+  cursor: pointer;
+}
+
+.vybe-login__options input {
+  accent-color: #6845f5;
+
+  cursor: pointer;
+}
+
+.vybe-login__options a {
+  color: #6845f5;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+
+/* 13. SIGN IN BUTTON */
+
+.vybe-login__submit {
+  width: 100%;
+
+  height: 52px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #7954ff,
+    #542de8
+  );
+
+  color: #ffffff;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(104, 69, 245, 0.22);
+
+  transition: all 0.3s ease;
+}
+
+.vybe-login__submit:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(104, 69, 245, 0.35);
+}
+
+
+/* 14. OR DIVIDER */
+
+.vybe-login__divider {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin: 28px 0 20px;
+
+  color: #85849a;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+.vybe-login__divider::before,
+.vybe-login__divider::after {
+  content: "";
+
+  height: 1px;
+
+  flex: 1;
+
+  background: #e5e3ef;
+}
+
+
+/* 15. SOCIAL LOGIN CONTAINER */
+
+.vybe-login__socials {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 14px;
+}
+
+
+/* GOOGLE AND FACEBOOK BUTTONS */
+
+.vybe-login__social-btn {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  height: 48px;
+
+  border: 1px solid #dedcf0;
+
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  color: #252540;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+
+/* GOOGLE LOGO */
+
+.social-icon {
+  width: 20px;
+  height: 20px;
+
+  flex-shrink: 0;
+}
+
+
+/* FACEBOOK LOGO */
+
+.facebook-icon {
+  width: 21px;
+  height: 21px;
+}
+
+
+/* SOCIAL BUTTON HOVER */
+
+.vybe-login__social-btn:hover {
+  border-color: #6845f5;
+
+  background: #f8f6ff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 15px rgba(104, 69, 245, 0.1);
+}
+
+
+/* 16. SIGN UP */
+
+.vybe-login__signup {
+  margin-top: 30px;
+
+  text-align: center;
+
+  color: #77778e;
+
+  font-size: 13px;
+}
+
+.vybe-login__signup a {
+  color: #6845f5;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+.vybe-login__signup a:hover,
+.vybe-login__options a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   17. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .vybe-login {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .vybe-login__hero {
+    padding: 30px;
+  }
+
+  .vybe-login__form-section {
+    padding: 25px;
+  }
+
+  .vybe-login__hero-content h1 {
+    font-size: 42px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 28px;
+  }
+}
+
+
+/* =========================================
+   18. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .vybe-login {
+    grid-template-columns: 1fr;
+
+    grid-template-rows: 35% 65%;
+
+    height: 100vh;
+    height: 100dvh;
+  }
+
+
+  /* MOBILE HERO */
+
+  .vybe-login__hero {
+    padding: 18px 22px;
+  }
+
+  .vybe-login__logo {
+    font-size: 19px;
+  }
+
+  .vybe-login__logo-icon {
+    width: 32px;
+    height: 32px;
+
+    font-size: 19px;
+  }
+
+  .vybe-login__hero-content {
+    margin: auto 0;
+  }
+
+  .vybe-login__tagline {
+    font-size: 9px;
+
+    letter-spacing: 2px;
+  }
+
+  .vybe-login__hero-content h1 {
+    font-size: clamp(27px, 7vw, 38px);
+
+    margin: 8px 0;
+  }
+
+  .vybe-login__hero-content p {
+    font-size: 11px;
+
+    line-height: 1.4;
+  }
+
+  .vybe-login__community {
+    display: none;
+  }
+
+
+  /* MOBILE AVATARS */
+
+  .vybe-login__users {
+    font-size: 10px;
+
+    gap: 8px;
+  }
+
+  .vybe-login__avatars span {
+    width: 24px;
+    height: 24px;
+
+    font-size: 12px;
+  }
+
+
+  /* MOBILE FORM */
+
+  .vybe-login__form-section {
+    padding: 12px 22px;
+  }
+
+  .vybe-login__form-container {
+    max-width: 420px;
+  }
+
+  .vybe-login__heading {
+    margin-bottom: 18px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 24px;
+  }
+
+  .vybe-login__heading p {
+    font-size: 12px;
+
+    margin-top: 4px;
+  }
+
+
+  /* MOBILE INPUT */
+
+  .vybe-login__field {
+    height: 43px;
+
+    margin-bottom: 12px;
+
+    border-radius: 9px;
+  }
+
+  .vybe-login__field input {
+    font-size: 12px;
+  }
+
+
+  /* MOBILE OPTIONS */
+
+  .vybe-login__options {
+    font-size: 10px;
+
+    margin: 4px 0 16px;
+  }
+
+
+  /* MOBILE SIGN IN */
+
+  .vybe-login__submit {
+    height: 44px;
+
+    font-size: 13px;
+  }
+
+
+  /* MOBILE DIVIDER */
+
+  .vybe-login__divider {
+    margin: 18px 0 13px;
+
+    font-size: 9px;
+  }
+
+
+  /* MOBILE SOCIAL BUTTONS */
+
+  .vybe-login__socials {
+    gap: 8px;
+  }
+
+  .vybe-login__social-btn {
+    height: 40px;
+
+    font-size: 11px;
+
+    gap: 7px;
+  }
+
+  .social-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+
+  /* MOBILE SIGNUP */
+
+  .vybe-login__signup {
+    margin-top: 17px;
+
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   19. SHORT SCREEN RESPONSIVENESS
+========================================= */
+
+@media (max-height: 650px) {
+
+  .vybe-login__heading {
+    margin-bottom: 12px;
+  }
+
+  .vybe-login__heading h2 {
+    font-size: 24px;
+  }
+
+  .vybe-login__field {
+    height: 40px;
+
+    margin-bottom: 9px;
+  }
+
+  .vybe-login__options {
+    margin-bottom: 12px;
+  }
+
+  .vybe-login__submit {
+    height: 42px;
+  }
+
+  .vybe-login__divider {
+    margin: 13px 0 10px;
+  }
+
+  .vybe-login__social-btn {
+    height: 36px;
+  }
+
+  .vybe-login__signup {
+    margin-top: 12px;
+  }
+}
+
+
+/* =========================================
+   20. EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .vybe-login__hero {
+    padding: 14px 16px;
+  }
+
+  .vybe-login__form-section {
+    padding: 10px 16px;
+  }
+
+  .vybe-login__hero-content h1 {
+    font-size: 27px;
+  }
+
+  .vybe-login__social-btn {
+    font-size: 10px;
+
+    gap: 5px;
+  }
+
+  .vybe-login__options {
+    font-size: 9px;
+  }
+}

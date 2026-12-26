@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
-
+import Auth from "./components/Auth"
+import Navbar from "./components/Navbar";
+import HomePage from "./components/Home";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useState } from 'react'
 function App() {
+  const [activePage, setActivePage] = useState("Home");
+  const handleCreate = () => {
+  alert("Create Post");
+};
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Router>
+        <Routes>
+          <Route exact path="/" element={<Auth />}></Route>
+          <Route exact path="/home" element={<><div className="app-layout">
+            <Navbar
+              activePage={activePage}
+              onNavigate={setActivePage}
+              onCreate={handleCreate}
+            />
+
+            <HomePage onCreate={handleCreate} />
+          </div></>}></Route>
+        </Routes >
+      </Router >
+    </>
   );
 }
 

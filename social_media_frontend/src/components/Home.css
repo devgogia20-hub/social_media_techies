@@ -1,0 +1,736 @@
+
+/* ===================================
+   VYBE HOME PAGE - MIDNIGHT VIOLET
+=================================== */
+
+:root {
+  --home-bg: #090b22;
+  --home-panel: #11132f;
+  --home-card: #151638;
+  --home-card-hover: #20204b;
+  --home-purple: #7547ff;
+  --home-violet: #a855f7;
+  --home-text: #f5f3ff;
+  --home-muted: #a5a2c8;
+  --home-border: rgba(167, 139, 250, 0.17);
+}
+
+/* ===================================
+   PAGE SCROLLING + NAVBAR CONNECTION
+=================================== */
+
+/* Global box sizing prevents padding and borders from widening the page. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  background: var(--home-bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Desktop sidebar width. The actual Navbar state is read from its class. */
+.home-page {
+  --home-sidebar-width: 250px;
+
+  width: calc(100% - var(--home-sidebar-width));
+  margin-left: var(--home-sidebar-width);
+  min-width: 0;
+  min-height: 100vh;
+  padding: 25px 30px 40px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 285px);
+  align-items: start;
+  gap: 25px;
+
+  background: var(--home-bg);
+  color: var(--home-text);
+  font-family: Inter, Arial, sans-serif;
+
+  /* Keep vertical scrolling on the document, not inside the Home panel. */
+  overflow-x: clip;
+  overflow-y: visible;
+  transition: width 300ms ease, margin-left 300ms ease;
+}
+
+/* Navbar.jsx adds .collapsed when the desktop sidebar is minimized. */
+body:has(.sidebar.collapsed) .home-page {
+  --home-sidebar-width: 82px;
+}
+
+/* Stop long content, images, and widgets from forcing horizontal overflow. */
+.home-feed,
+.home-widgets,
+.home-post,
+.home-composer,
+.widget,
+.phone-dashboard {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-page img,
+.home-page video {
+  display: block;
+  max-width: 100%;
+}
+
+.home-page > *,
+.home-feed > *,
+.home-widgets > *,
+.phone-dashboard > * {
+  min-width: 0;
+}
+
+.home-page button,
+.home-page input {
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page {
+    transition: none;
+  }
+}
+
+/* ===================================
+   DESKTOP FEED
+=================================== */
+
+.home-feed {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+/* STORIES */
+
+.home-stories,
+.mobile-story-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  padding: 9px 3px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.home-stories::-webkit-scrollbar,
+.mobile-story-list::-webkit-scrollbar {
+  display: none;
+}
+
+.home-story {
+  min-width: 59px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.home-story small {
+  color: var(--home-muted);
+  font-size: 11px;
+}
+
+.story-ring,
+.story-own {
+  position: relative;
+  width: 57px;
+  height: 57px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7547ff, #d65cff);
+}
+
+.story-own {
+  background: #484568;
+}
+
+.story-ring img,
+.story-own img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 2px solid var(--home-bg);
+  border-radius: 50%;
+}
+
+.story-own span {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--home-bg);
+  border-radius: 50%;
+  background: var(--home-purple);
+  color: white;
+  font-size: 14px;
+}
+
+/* COMPOSER */
+
+.home-composer {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 43px minmax(0, 1fr);
+  gap: 12px;
+  border: 1px solid var(--home-border);
+  border-radius: 17px;
+  background: var(--home-panel);
+}
+
+.home-composer > img {
+  width: 43px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.home-composer > input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  outline: none;
+  background: var(--home-card);
+  color: white;
+}
+
+.home-composer > input:focus {
+  border-color: var(--home-purple);
+}
+
+.home-composer > input::placeholder {
+  color: var(--home-muted);
+}
+
+.composer-actions {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.composer-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--home-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.composer-actions button:hover {
+  color: white;
+  background: var(--home-card-hover);
+}
+
+.composer-actions .composer-post {
+  margin-left: auto;
+  padding: 9px 20px;
+  background: var(--home-purple);
+  color: white;
+  font-weight: 700;
+}
+
+/* POSTS */
+
+.home-post {
+  overflow: hidden;
+  border: 1px solid var(--home-border);
+  border-radius: 17px;
+  background: var(--home-panel);
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px 16px 8px;
+}
+
+.post-header > img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border: 2px solid var(--home-purple);
+  border-radius: 50%;
+}
+
+.post-user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.post-user strong {
+  font-size: 13px;
+}
+
+.post-user strong span {
+  color: #8c6bff;
+}
+
+.post-user small {
+  color: var(--home-muted);
+  font-size: 11px;
+}
+
+.post-more {
+  margin-left: auto;
+  color: var(--home-muted);
+  background: transparent;
+  border: 0;
+}
+
+.post-caption {
+  margin: 9px 16px 13px;
+  color: #e5e1ff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.post-image {
+  display: block;
+  width: calc(100% - 28px);
+  max-height: 390px;
+  margin: 0 14px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 16px;
+}
+
+.post-actions button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--home-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.post-actions button:hover,
+.post-actions button.liked {
+  color: #d36bff;
+}
+
+.post-actions .save-post {
+  margin-left: auto;
+}
+
+/* ===================================
+   RIGHT WIDGETS
+=================================== */
+
+.home-widgets {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.widget {
+  padding: 17px;
+  border: 1px solid var(--home-border);
+  border-radius: 16px;
+  background: var(--home-panel);
+}
+
+.widget h3 {
+  margin: 0 0 17px;
+  font-size: 14px;
+}
+
+.widget-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.widget-profile img {
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
+  border: 2px solid var(--home-purple);
+  border-radius: 50%;
+}
+
+.widget-profile div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.widget-profile strong {
+  font-size: 13px;
+}
+
+.widget-profile small {
+  color: var(--home-muted);
+  font-size: 11px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.profile-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-stats strong {
+  font-size: 14px;
+}
+
+.profile-stats small {
+  color: var(--home-muted);
+  font-size: 10px;
+}
+
+.edit-profile {
+  width: 100%;
+  height: 37px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #7547ff, #a855f7);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.widget-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.widget-heading button {
+  border: 0;
+  background: transparent;
+  color: #ad8bff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.trend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 0;
+  border-top: 1px solid var(--home-border);
+}
+
+.trend-item strong {
+  font-size: 12px;
+}
+
+.trend-item small {
+  color: var(--home-muted);
+  font-size: 10px;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.suggestion img {
+  width: 37px;
+  height: 37px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.suggestion div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.suggestion strong {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.suggestion small {
+  color: var(--home-muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.suggestion button {
+  margin-left: auto;
+  padding: 7px 11px;
+  border: none;
+  border-radius: 8px;
+  background: var(--home-purple);
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+/* ===================================
+   MOBILE DASHBOARD
+=================================== */
+
+.phone-dashboard {
+  display: none;
+}
+
+/* ===================================
+   TABLET AND PHONE
+=================================== */
+
+@media (max-width: 900px) {
+
+  .home-page {
+    /* Tablet/phone navbar is floating, so Home uses the full screen width. */
+    width: 100%;
+    margin-left: 0;
+    min-height: 100vh;
+    display: block;
+    padding: 20px 22px 110px;
+    overflow-x: clip;
+    overflow-y: visible;
+    transition: none;
+  }
+
+  .home-feed,
+  .home-widgets {
+    display: none;
+  }
+
+  .phone-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+  }
+
+  /* WELCOME */
+
+  .mobile-welcome {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-welcome small {
+    color: var(--home-muted);
+    font-size: 12px;
+  }
+
+  .mobile-welcome h2 {
+    margin: 7px 0;
+    font-size: 21px;
+  }
+
+  .mobile-welcome p {
+    margin: 0;
+    color: var(--home-muted);
+    font-size: 12px;
+  }
+
+  .mobile-welcome img {
+    width: 49px;
+    height: 49px;
+    object-fit: cover;
+    border: 2px solid var(--home-purple);
+    border-radius: 50%;
+  }
+
+  /* STATISTICS */
+
+  .mobile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mobile-stats > div {
+    min-width: 0;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--home-border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #19163f, #11132f);
+  }
+
+  .mobile-stats svg {
+    width: 19px;
+    color: #b28aff;
+  }
+
+  .mobile-stats strong {
+    font-size: 16px;
+  }
+
+  .mobile-stats small {
+    color: var(--home-muted);
+    font-size: 10px;
+  }
+
+  /* QUICK ACTIONS */
+
+  .mobile-quick-actions h3,
+  .mobile-dashboard h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .quick-action-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .quick-action-list button {
+    min-width: 0;
+    padding: 13px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--home-border);
+    border-radius: 13px;
+    background: var(--home-panel);
+    color: white;
+    cursor: pointer;
+  }
+
+  .quick-action-list svg {
+    width: 21px;
+    color: #b28aff;
+  }
+
+  .quick-action-list span {
+    font-size: 10px;
+  }
+
+  /* STORIES */
+
+  .mobile-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+  }
+
+  .mobile-section-heading h3 {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  .mobile-section-heading button {
+    border: 0;
+    background: transparent;
+    color: #b28aff;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .mobile-story-list {
+    gap: 15px;
+  }
+
+  /* RECENT POSTS */
+
+  .mobile-activity {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .mobile-activity .home-post {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ===================================
+   SMALL PHONES
+=================================== */
+
+@media (max-width: 390px) {
+
+  .home-page {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px 13px 110px;
+  }
+
+  .mobile-stats {
+    gap: 7px;
+  }
+
+  .mobile-stats > div {
+    padding: 12px 4px;
+  }
+
+  .mobile-stats strong {
+    font-size: 14px;
+  }
+
+  .quick-action-list {
+    gap: 6px;
+  }
+}
