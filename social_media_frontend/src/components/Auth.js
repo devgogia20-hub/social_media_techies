@@ -36,10 +36,6 @@ function Login() {
             Connect, share and discover
             something new every day.
           </p>
-
-          <button className="vybe-login__community">
-            Join the community →
-          </button>
         </div>
 
         <div className="vybe-login__users">
@@ -106,9 +102,6 @@ function Login() {
                 />
                 Remember me
               </label>
-
-              <a href="#forgot">Forgot password?</a>
-
             </div>
 
             <button

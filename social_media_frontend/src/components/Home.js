@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Heart,
   MessageSquare,
@@ -72,6 +72,54 @@ const suggestions = [
 
 function HomePage({ onCreate }) {
   const [likedPosts, setLikedPosts] = useState([]);
+  const [feedPosts, setFeedPosts] = useState(posts);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const loadMoreLock = useRef(false);
+
+  // Demo-only pagination: replace this with your API request when the backend is ready.
+  useEffect(() => {
+    const sentinelElements = document.querySelectorAll(".infinite-scroll-trigger");
+
+    if (!sentinelElements.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const isSentinelVisible = entries.some((entry) => entry.isIntersecting);
+
+        if (!isSentinelVisible || loadMoreLock.current || isLoadingMore) return;
+
+        loadMoreLock.current = true;
+        setIsLoadingMore(true);
+
+        // Simulate a short network request and append another batch of demo posts.
+        window.setTimeout(() => {
+          setFeedPosts((currentPosts) => {
+            const nextId = currentPosts.length + 1;
+            const nextBatch = Array.from({ length: 4 }, (_, index) => {
+              const template = posts[(nextId + index - 1) % posts.length];
+
+              return {
+                ...template,
+                id: nextId + index,
+                time: "Just now",
+                caption: `${template.caption} · More from the VYBE community.`,
+              };
+            });
+
+            return [...currentPosts, ...nextBatch];
+          });
+
+          setIsLoadingMore(false);
+          loadMoreLock.current = false;
+        }, 700);
+      },
+      { root: null, rootMargin: "350px 0px", threshold: 0 }
+    );
+
+    sentinelElements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, [feedPosts.length, isLoadingMore]);
 
   const toggleLike = (id) => {
     setLikedPosts((previous) =>
@@ -148,7 +196,7 @@ function HomePage({ onCreate }) {
 
         {/* POSTS */}
 
-        {posts.map((post) => (
+        {feedPosts.map((post) => (
           <article className="home-post" key={post.id}>
 
             <div className="post-header">
@@ -222,6 +270,14 @@ function HomePage({ onCreate }) {
 
           </article>
         ))}
+
+        <div className="infinite-scroll-trigger" aria-hidden="true" />
+        {isLoadingMore && (
+          <div className="feed-loading" role="status" aria-live="polite">
+            <span className="feed-spinner" />
+            <span>Loading more posts...</span>
+          </div>
+        )}
 
       </main>
 
@@ -436,7 +492,7 @@ function HomePage({ onCreate }) {
             <button type="button">See all</button>
           </div>
 
-          {posts.map((post) => (
+          {feedPosts.map((post) => (
             <article className="home-post" key={post.id}>
 
               <div className="post-header">
@@ -493,6 +549,14 @@ function HomePage({ onCreate }) {
 
             </article>
           ))}
+
+          <div className="infinite-scroll-trigger" aria-hidden="true" />
+          {isLoadingMore && (
+            <div className="feed-loading" role="status" aria-live="polite">
+              <span className="feed-spinner" />
+              <span>Loading more posts...</span>
+            </div>
+          )}
 
         </section>
 

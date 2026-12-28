@@ -28,11 +28,43 @@
   color: #61dafb;
 }
 
+.app-layout{
+  display: flex;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+
+.app-layout-profile{
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  width: 100%;
+  min-height: 100vh;
+  transition: grid-template-columns 0.3s ease;
+}
+
+/* When Navbar is collapsed */
+.app-layout:has(.sidebar.collapsed) {
+  grid-template-columns: 82px minmax(0, 1fr);
+}
+
+/* Main content */
+.app-layout > *:last-child {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .app-layout,
+  .app-layout:has(.sidebar.collapsed) {
+    display: block;
   }
 }

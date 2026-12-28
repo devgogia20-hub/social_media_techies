@@ -1,7 +1,6 @@
-
-/* ===================================
-   VYBE HOME PAGE - MIDNIGHT VIOLET
-=================================== */
+/* =========================================
+   VYBE HOME PAGE — MIDNIGHT VIOLET
+========================================= */
 
 :root {
   --home-bg: #090b22;
@@ -15,73 +14,103 @@
   --home-border: rgba(167, 139, 250, 0.17);
 }
 
-/* ===================================
-   PAGE SCROLLING + NAVBAR CONNECTION
-=================================== */
+/* =========================================
+   1. GLOBAL SETTINGS AND SCROLLING
+========================================= */
 
-/* Global box sizing prevents padding and borders from widening the page. */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
+html {
   width: 100%;
-  max-width: 100%;
   min-height: 100%;
-  margin: 0;
-}
-
-html,
-body {
   overflow-x: clip;
+  overflow-y: auto;
 }
 
 body {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
+  margin: 0;
+  overflow-x: clip;
+  overflow-y: visible;
   background: var(--home-bg);
+  color: var(--home-text);
+  font-family: Inter, Arial, sans-serif;
 }
 
-#root {
+#root,
+.app-layout {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
+  overflow: visible;
 }
 
-/* Desktop sidebar width. The actual Navbar state is read from its class. */
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   2. MAIN HOME PAGE — NAVBAR CONNECTION
+========================================= */
+
 .home-page {
   --home-sidebar-width: 250px;
 
-  width: calc(100% - var(--home-sidebar-width));
-  margin-left: var(--home-sidebar-width);
-  min-width: 0;
-  min-height: 100vh;
-  padding: 25px 30px 40px;
-
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 285px);
   align-items: start;
   gap: 25px;
 
+  width: calc(100% - var(--home-sidebar-width));
+  min-width: 0;
+  min-height: 100vh;
+
+  margin-left: var(--home-sidebar-width);
+  padding: 25px 30px 40px;
+
   background: var(--home-bg);
   color: var(--home-text);
-  font-family: Inter, Arial, sans-serif;
 
-  /* Keep vertical scrolling on the document, not inside the Home panel. */
-  overflow-x: clip;
-  overflow-y: visible;
+  /* Important for sticky widgets */
+  overflow: visible;
+
   transition: width 300ms ease, margin-left 300ms ease;
 }
 
-/* Navbar.jsx adds .collapsed when the desktop sidebar is minimized. */
+/* Collapsed desktop navbar */
+
 body:has(.sidebar.collapsed) .home-page {
   --home-sidebar-width: 82px;
 }
 
-/* Stop long content, images, and widgets from forcing horizontal overflow. */
+/* Prevent horizontal overflow */
+
+.home-page > *,
+.home-feed > *,
+.home-widgets > *,
+.phone-dashboard > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .home-feed,
 .home-widgets,
 .home-post,
@@ -92,42 +121,31 @@ body:has(.sidebar.collapsed) .home-page {
   max-width: 100%;
 }
 
-.home-page img,
-.home-page video {
-  display: block;
-  max-width: 100%;
-}
-
-.home-page > *,
-.home-feed > *,
-.home-widgets > *,
-.phone-dashboard > * {
-  min-width: 0;
-}
-
 .home-page button,
 .home-page input {
   max-width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .home-page {
-    transition: none;
-  }
+.home-page img,
+.home-page video {
+  max-width: 100%;
 }
 
-/* ===================================
-   DESKTOP FEED
-=================================== */
+/* =========================================
+   3. DESKTOP FEED
+========================================= */
 
 .home-feed {
-  min-width: 0;
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 19px;
+  overflow: visible;
 }
 
-/* STORIES */
+/* =========================================
+   4. STORIES
+========================================= */
 
 .home-stories,
 .mobile-story-list {
@@ -135,9 +153,12 @@ body:has(.sidebar.collapsed) .home-page {
   align-items: flex-start;
   gap: 19px;
   padding: 9px 3px 12px;
+
   overflow-x: auto;
   overflow-y: hidden;
+
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .home-stories::-webkit-scrollbar,
@@ -146,8 +167,9 @@ body:has(.sidebar.collapsed) .home-page {
 }
 
 .home-story {
-  min-width: 59px;
   display: flex;
+  min-width: 59px;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: center;
   gap: 7px;
@@ -176,33 +198,40 @@ body:has(.sidebar.collapsed) .home-page {
 .story-own img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border: 2px solid var(--home-bg);
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .story-own span {
   position: absolute;
   right: -2px;
   bottom: -1px;
+
+  display: grid;
   width: 20px;
   height: 20px;
-  display: grid;
   place-items: center;
+
   border: 2px solid var(--home-bg);
   border-radius: 50%;
+
   background: var(--home-purple);
   color: white;
   font-size: 14px;
 }
 
-/* COMPOSER */
+/* =========================================
+   5. POST COMPOSER
+========================================= */
 
 .home-composer {
-  padding: 16px;
   display: grid;
   grid-template-columns: 43px minmax(0, 1fr);
   gap: 12px;
+
+  padding: 16px;
+
   border: 1px solid var(--home-border);
   border-radius: 17px;
   background: var(--home-panel);
@@ -211,8 +240,8 @@ body:has(.sidebar.collapsed) .home-page {
 .home-composer > img {
   width: 43px;
   height: 43px;
-  object-fit: cover;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .home-composer > input {
@@ -220,9 +249,11 @@ body:has(.sidebar.collapsed) .home-page {
   min-width: 0;
   height: 43px;
   padding: 0 14px;
+
   border: 1px solid transparent;
   border-radius: 12px;
   outline: none;
+
   background: var(--home-card);
   color: white;
 }
@@ -236,8 +267,8 @@ body:has(.sidebar.collapsed) .home-page {
 }
 
 .composer-actions {
-  grid-column: 2;
   display: flex;
+  grid-column: 2;
   align-items: center;
   flex-wrap: wrap;
   gap: 9px;
@@ -247,34 +278,42 @@ body:has(.sidebar.collapsed) .home-page {
   display: flex;
   align-items: center;
   gap: 6px;
+
   padding: 8px 10px;
+
   border: none;
   border-radius: 9px;
+
   background: transparent;
   color: var(--home-muted);
   font-size: 12px;
-  cursor: pointer;
 }
 
 .composer-actions button:hover {
-  color: white;
   background: var(--home-card-hover);
+  color: white;
 }
 
 .composer-actions .composer-post {
   margin-left: auto;
   padding: 9px 20px;
+
   background: var(--home-purple);
   color: white;
   font-weight: 700;
 }
 
-/* POSTS */
+/* =========================================
+   6. POSTS
+========================================= */
 
 .home-post {
+  min-width: 0;
   overflow: hidden;
+
   border: 1px solid var(--home-border);
   border-radius: 17px;
+
   background: var(--home-panel);
 }
 
@@ -288,13 +327,17 @@ body:has(.sidebar.collapsed) .home-page {
 .post-header > img {
   width: 42px;
   height: 42px;
-  object-fit: cover;
+  flex: 0 0 auto;
+
   border: 2px solid var(--home-purple);
   border-radius: 50%;
+
+  object-fit: cover;
 }
 
 .post-user {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 5px;
 }
@@ -314,9 +357,9 @@ body:has(.sidebar.collapsed) .home-page {
 
 .post-more {
   margin-left: auto;
-  color: var(--home-muted);
-  background: transparent;
   border: 0;
+  background: transparent;
+  color: var(--home-muted);
 }
 
 .post-caption {
@@ -324,6 +367,7 @@ body:has(.sidebar.collapsed) .home-page {
   color: #e5e1ff;
   font-size: 13px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .post-image {
@@ -331,13 +375,15 @@ body:has(.sidebar.collapsed) .home-page {
   width: calc(100% - 28px);
   max-height: 390px;
   margin: 0 14px;
-  object-fit: cover;
+
   border-radius: 12px;
+  object-fit: cover;
 }
 
 .post-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 22px;
   padding: 14px 16px;
 }
@@ -347,11 +393,12 @@ body:has(.sidebar.collapsed) .home-page {
   align-items: center;
   gap: 7px;
   padding: 0;
+
   border: 0;
   background: transparent;
+
   color: var(--home-muted);
   font-size: 12px;
-  cursor: pointer;
 }
 
 .post-actions button:hover,
@@ -363,21 +410,49 @@ body:has(.sidebar.collapsed) .home-page {
   margin-left: auto;
 }
 
-/* ===================================
-   RIGHT WIDGETS
-=================================== */
+/* =========================================
+   7. RIGHT WIDGETS — STICKY SIDEBAR
+========================================= */
 
 .home-widgets {
-  min-width: 0;
+  position: sticky;
+  top: 20px;
+  align-self: start;
+
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 18px;
+
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+
+  /* Only the widget column scrolls if it is too tall */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--home-purple) transparent;
 }
 
+.home-widgets::-webkit-scrollbar {
+  width: 5px;
+}
+
+.home-widgets::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--home-purple);
+}
+
+/* Widget cards */
+
 .widget {
+  min-width: 0;
   padding: 17px;
+
   border: 1px solid var(--home-border);
   border-radius: 16px;
+
   background: var(--home-panel);
 }
 
@@ -395,9 +470,9 @@ body:has(.sidebar.collapsed) .home-page {
 .widget-profile img {
   width: 39px;
   height: 39px;
-  object-fit: cover;
   border: 2px solid var(--home-purple);
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .widget-profile div {
@@ -440,13 +515,15 @@ body:has(.sidebar.collapsed) .home-page {
 .edit-profile {
   width: 100%;
   height: 37px;
+
   border: none;
   border-radius: 10px;
+
   background: linear-gradient(110deg, #7547ff, #a855f7);
   color: white;
+
   font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
 }
 
 .widget-heading {
@@ -460,7 +537,6 @@ body:has(.sidebar.collapsed) .home-page {
   background: transparent;
   color: #ad8bff;
   font-size: 11px;
-  cursor: pointer;
 }
 
 .trend-item {
@@ -484,68 +560,114 @@ body:has(.sidebar.collapsed) .home-page {
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
   margin-top: 15px;
 }
 
 .suggestion img {
   width: 37px;
   height: 37px;
-  object-fit: cover;
+  flex: 0 0 auto;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .suggestion div {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   gap: 4px;
-  min-width: 0;
+}
+
+.suggestion strong,
+.suggestion small {
+  overflow-wrap: anywhere;
 }
 
 .suggestion strong {
   font-size: 11px;
-  overflow-wrap: anywhere;
 }
 
 .suggestion small {
   color: var(--home-muted);
   font-size: 10px;
-  overflow-wrap: anywhere;
 }
 
 .suggestion button {
   margin-left: auto;
   padding: 7px 11px;
+
   border: none;
   border-radius: 8px;
+
   background: var(--home-purple);
   color: white;
   font-size: 10px;
-  cursor: pointer;
+
+  flex: 0 0 auto;
 }
 
-/* ===================================
-   MOBILE DASHBOARD
-=================================== */
+/* =========================================
+   8. INFINITE SCROLL LOADING INDICATOR
+========================================= */
+
+.infinite-scroll-trigger {
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+}
+
+.feed-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.feed-spinner {
+  width: 18px;
+  height: 18px;
+
+  border: 2px solid var(--home-border);
+  border-top-color: var(--home-purple);
+  border-radius: 50%;
+
+  animation: home-spin 0.8s linear infinite;
+}
+
+@keyframes home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   9. MOBILE DASHBOARD
+========================================= */
 
 .phone-dashboard {
   display: none;
 }
 
-/* ===================================
-   TABLET AND PHONE
-=================================== */
+/* =========================================
+   10. TABLET AND MOBILE
+========================================= */
 
 @media (max-width: 900px) {
-
   .home-page {
-    /* Tablet/phone navbar is floating, so Home uses the full screen width. */
-    width: 100%;
-    margin-left: 0;
-    min-height: 100vh;
     display: block;
+
+    width: 100%;
+    min-height: 100vh;
+    margin-left: 0;
+
     padding: 20px 22px 110px;
-    overflow-x: clip;
-    overflow-y: visible;
+
+    overflow: visible;
     transition: none;
   }
 
@@ -558,13 +680,16 @@ body:has(.sidebar.collapsed) .home-page {
     display: flex;
     flex-direction: column;
     gap: 23px;
+
+    width: 100%;
+    min-width: 0;
   }
 
-  /* WELCOME */
+  /* Welcome */
 
   .mobile-welcome {
-    min-width: 0;
     display: flex;
+    min-width: 0;
     align-items: center;
     justify-content: space-between;
   }
@@ -588,12 +713,14 @@ body:has(.sidebar.collapsed) .home-page {
   .mobile-welcome img {
     width: 49px;
     height: 49px;
-    object-fit: cover;
+
     border: 2px solid var(--home-purple);
     border-radius: 50%;
+
+    object-fit: cover;
   }
 
-  /* STATISTICS */
+  /* Statistics */
 
   .mobile-stats {
     display: grid;
@@ -602,14 +729,17 @@ body:has(.sidebar.collapsed) .home-page {
   }
 
   .mobile-stats > div {
-    min-width: 0;
-    padding: 14px 8px;
     display: flex;
+    min-width: 0;
     flex-direction: column;
     align-items: center;
     gap: 8px;
+
+    padding: 14px 8px;
+
     border: 1px solid var(--home-border);
     border-radius: 14px;
+
     background: linear-gradient(145deg, #19163f, #11132f);
   }
 
@@ -627,7 +757,7 @@ body:has(.sidebar.collapsed) .home-page {
     font-size: 10px;
   }
 
-  /* QUICK ACTIONS */
+  /* Quick actions */
 
   .mobile-quick-actions h3,
   .mobile-dashboard h3 {
@@ -643,17 +773,19 @@ body:has(.sidebar.collapsed) .home-page {
   }
 
   .quick-action-list button {
-    min-width: 0;
-    padding: 13px 5px;
     display: flex;
+    min-width: 0;
     flex-direction: column;
     align-items: center;
     gap: 9px;
+
+    padding: 13px 5px;
+
     border: 1px solid var(--home-border);
     border-radius: 13px;
+
     background: var(--home-panel);
     color: white;
-    cursor: pointer;
   }
 
   .quick-action-list svg {
@@ -665,12 +797,12 @@ body:has(.sidebar.collapsed) .home-page {
     font-size: 10px;
   }
 
-  /* STORIES */
+  /* Mobile section headings */
 
   .mobile-section-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 13px;
   }
 
@@ -684,20 +816,23 @@ body:has(.sidebar.collapsed) .home-page {
     background: transparent;
     color: #b28aff;
     font-size: 11px;
-    cursor: pointer;
   }
 
   .mobile-story-list {
     gap: 15px;
   }
 
-  /* RECENT POSTS */
+  /* Recent posts */
 
   .mobile-activity {
     display: flex;
+    min-width: 0;
     flex-direction: column;
     gap: 14px;
-    min-width: 0;
+
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .mobile-activity .home-post {
@@ -706,12 +841,11 @@ body:has(.sidebar.collapsed) .home-page {
   }
 }
 
-/* ===================================
-   SMALL PHONES
-=================================== */
+/* =========================================
+   11. SMALL PHONES
+========================================= */
 
 @media (max-width: 390px) {
-
   .home-page {
     width: 100%;
     margin-left: 0;
@@ -732,5 +866,23 @@ body:has(.sidebar.collapsed) .home-page {
 
   .quick-action-list {
     gap: 6px;
+  }
+
+  .post-actions {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   12. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page {
+    transition: none;
+  }
+
+  .feed-spinner {
+    animation: none;
   }
 }
